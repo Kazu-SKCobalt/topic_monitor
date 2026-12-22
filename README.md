@@ -9,7 +9,8 @@ ROS 2で使用されているトピックのトピック名、メッセージ型
 またその結果は /topic_monitor/status　に配信します。
 
 ## ノード
-　topic_monitor
+
+- /topic_monitor
 
  ROS 2のトピック情報を1秒ごとに取得し、端末に表示するノードです。1秒前に取得したものと比較し、以下の変化を検出することができます。
 
@@ -22,13 +23,15 @@ ROS 2で使用されているトピックのトピック名、メッセージ型
  Publish
 
 - トピック名 /topic_monitor/status
-- メッセージ型　
+- メッセージ型　std_msgs/msg/String
 - 内容　対象のトピック名、Publisher数、Subscriber数
 
-結果を文字として1秒ごとに配信します。
+結果を1秒ごとに配信します。
 　
 ## 使用方法
+
 　ROS 2 Jazzyの環境で、ワークスペースをビルドして実行します。
+
 　```bash
 $ cd ~/ros2_ws
 $ colcon build 
