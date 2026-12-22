@@ -1,7 +1,5 @@
 # topic_monitor
 
-## topic_monito
-
 ![test](https://github.com/Kazu-SKCobalt/topic_monitor/actions/workflows/test.yml/badge.svg)
 
 ROS 2で使用されているトピックのトピック名、メッセージ型、パブリッシャーとサブスクライバの数、接続しているノード名を端末に表示するものです。
