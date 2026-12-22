@@ -47,9 +47,9 @@ $ ros2 run ros2_topic_monitor topic_monitor
 $ ros2 topic echo /topic_monitor/status
 ```
 
-## 必要なソフトウェア
-
-
+## 動作環境
+- Ubuntu 24.04 LTS
+- ROS 2:Jazzy
 
 ## テスト環境
 
