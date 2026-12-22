@@ -6,9 +6,24 @@
 dir=~
 [ "$1" != "" ] && dir="$1"  
 cd $dir/ros2_ws
+
 source /opt/ros/jazzy/setup.bash
 colcon build
 source install/setup.bash
-timeout 10 ros2 run ros2_topic_monitor topic_monitor > /tmp/topic_monitor.log
-cat /tmp/topic_monitor.log
+ros2 run demo_nodes_py talker &
+talker_pid=$!
+
+stop_talker() {
+    pkill -TERM -P "$talker_pid" 2>/dev/null
+    kill "$talker_pid" 2>/dev/null
+    wait "$talker_pid" 2>/dev/null
+}
+
+trap stop_talker EXIT INT TERM
+
+sleep 3
+
+timeout 5 ros2 run ros2_topic_monitor topic_monitor \
+    > /tmp/topic_monitor.log 2>&1
+
 grep 'Topic: /chatter' /tmp/topic_monitor.log
