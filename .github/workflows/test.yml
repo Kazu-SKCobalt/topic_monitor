@@ -1,11 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Kazuya Sawazaki
+# SPDX-License-Identifier: BSD-3-Clause
+
 name: test
 on: push
 jobs:
   test:
     runs-on: ubuntu-latest
-    container: ros:jazzy           
+    container: ros:jazzy      
+    strategy:
+      matrix:
+       python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           path: ros2_ws/src/topic_monitor
       - name: build and test
