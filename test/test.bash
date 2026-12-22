@@ -20,10 +20,9 @@ stop_talker() {
 }
 
 trap stop_talker EXIT INT TERM
-
 sleep 3
 
 timeout 5 ros2 run ros2_topic_monitor topic_monitor \
     > /tmp/topic_monitor.log 2>&1
 
-grep 'Topic: /chatter' /tmp/topic_monitor.log
+grep -q 'Topic: /chatter' /tmp/topic_monitor.log
