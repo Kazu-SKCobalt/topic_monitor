@@ -10,6 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          path: ros2_ws/src/topic_monitor
+          path: ros2_ws/src/topic_monitor   
+      - name: Install demo nodes
+        run: |
+          apt-get update
+          apt-get install -y ros-jazzy-demo-nodes-py
+          
       - name: build and test
         run: bash -xv ./ros2_ws/src/topic_monitor/test/test.bash $GITHUB_WORKSPACE
