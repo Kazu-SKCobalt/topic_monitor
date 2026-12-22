@@ -32,12 +32,12 @@ ROS 2で使用されているトピックのトピック名、メッセージ型
 
 　ROS 2 Jazzyの環境で、ワークスペースをビルドして実行します。
 
-　```bash
+```bash
 $ cd ~/ros2_ws
 $ colcon build 
 $ source ~/.bashrc
 $ ros2 run ros2_topic_monitor topic_monitor
-  ```
+```
 
 起動すると各トピックの情報が表示されます。
 
